@@ -1,6 +1,6 @@
-package com.beginning.filter;
+package src.filter;
 
-import com.beginning.entity.Car;
+import src.entity.Car;
 
 import java.util.ArrayList;
 

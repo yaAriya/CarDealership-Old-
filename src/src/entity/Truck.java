@@ -1,6 +1,4 @@
-package com.beginning.entity;
-
-import com.beginning.entity.Car;
+package src.entity;
 
 import java.util.Objects;
 

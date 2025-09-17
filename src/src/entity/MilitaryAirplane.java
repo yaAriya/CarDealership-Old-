@@ -1,6 +1,4 @@
-package com.beginning.entity;
-
-import com.beginning.entity.Plane;
+package src.entity;
 
 import java.util.Objects;
 

@@ -1,16 +1,18 @@
-package com.beginning.searchEngine;
+package src.searchEngine;
 
-import com.beginning.entity.Car;
+import src.entity.Car;
 
-import com.beginning.entity.Plane;
+import src.entity.Plane;
 
-import com.beginning.entity.Transport;
+import src.entity.Transport;
 
 import java.util.List;
 
-import static com.beginning.searchEngine.FindObjectFromCars.findObjectByIDFromCars;
-import static com.beginning.searchEngine.FindObjectFromPlanes.findObjectByIDFromPlanes;
-import static com.beginning.searchEngine.FindObjectFromTransport.findObjectByIDFromTransport;
+import static src.searchEngine.FindObjectFromCars.findObjectByIDFromCars;
+
+import static src.searchEngine.FindObjectFromPlanes.findObjectByIDFromPlanes;
+
+import static src.searchEngine.FindObjectFromTransport.findObjectByIDFromTransport;
 
 public class SearchEngine {
     // private static final String messageForTransport = "Среди транспортов такого объекта нет";

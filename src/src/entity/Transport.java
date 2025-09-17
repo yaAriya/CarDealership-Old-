@@ -1,6 +1,5 @@
-package com.beginning.entity;
+package src.entity;
 
-import javax.security.auth.login.AccountLockedException;
 import java.util.Objects;
 
 public class Transport implements Cloneable{

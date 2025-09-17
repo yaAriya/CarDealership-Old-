@@ -1,11 +1,10 @@
-package com.beginning.printer;
+package src.printer;
 
-import com.beginning.entity.Plane;
+import src.entity.Plane;
 
-import com.beginning.entity.Car;
+import src.entity.Car;
 
-import com.beginning.entity.Transport;
-import org.w3c.dom.ls.LSOutput;
+import src.entity.Transport;
 
 import java.util.List;
 

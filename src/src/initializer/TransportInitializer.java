@@ -1,10 +1,10 @@
-package com.beginning.initializer;
+package src.initializer;
 
-import com.beginning.entity.Plane;
+import src.entity.Plane;
 
-import com.beginning.entity.Car;
+import src.entity.Car;
 
-import com.beginning.entity.Transport;
+import src.entity.Transport;
 
 import java.util.ArrayList;
 

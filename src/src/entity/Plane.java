@@ -1,4 +1,4 @@
-package com.beginning.entity;
+package src.entity;
 
 import java.util.Objects;
 

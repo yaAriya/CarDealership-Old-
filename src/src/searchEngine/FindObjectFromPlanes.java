@@ -1,6 +1,6 @@
-package com.beginning.searchEngine;
+package src.searchEngine;
 
-import com.beginning.entity.Plane;
+import src.entity.Plane;
 
 import java.util.List;
 

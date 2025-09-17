@@ -1,6 +1,6 @@
-package com.beginning.searchEngine;
+package src.searchEngine;
 
-import com.beginning.entity.Transport;
+import src.entity.Transport;
 
 import java.util.List;
 

@@ -1,6 +1,6 @@
-package com.beginning.searchEngine;
+package src.searchEngine;
 
-import com.beginning.entity.Car;
+import src.entity.Car;
 
 import java.util.List;
 

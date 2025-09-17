@@ -1,22 +1,20 @@
-package com.beginning.main;
+package src.main;
 
-import com.beginning.entity.Transport;
+import src.entity.Transport;
 
-import com.beginning.filter.CarFilter;
+import src.filter.CarFilter;
 
-import com.beginning.comporator.MinCarPassengerSeatsComparator;
+import src.comporator.MinCarPassengerSeatsComparator;
 
-import com.beginning.comporator.MinCarPowerComparator;
+import src.entity.Plane;
 
-import com.beginning.entity.Plane;
+import src.searchEngine.SearchEngine;
 
-import com.beginning.searchEngine.SearchEngine;
+import src.printer.Printer;
 
-import com.beginning.printer.Printer;
+import src.entity.Car;
 
-import com.beginning.entity.Car;
-
-import com.beginning.initializer.TransportInitializer;
+import src.initializer.TransportInitializer;
 
 import java.util.Comparator;
 
