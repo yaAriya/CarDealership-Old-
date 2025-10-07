@@ -2,40 +2,44 @@ package src.entity;
 
 import java.util.Objects;
 
-public class Car extends Transport implements Cloneable{
-    private  int stopSignalsNumber;
+public class Car extends Transport {
+    private int stopSignals;
 
-    public Car (int ID, int wheelsNumber,int power, String color, String  brand, String motorType, int passengerSeatsNumber, int stopSignalsNumber){
-        super(ID, wheelsNumber, power, color, brand, motorType, passengerSeatsNumber);
-        this.stopSignalsNumber = stopSignalsNumber;
+    public Car(){
     }
 
-    public int getStopSignalsNumber() {
-        return stopSignalsNumber;
+    public Car (int id, int wheels,int power, String color, String  brand, String motorType, int passengerSeats, int stopSignals){
+        super(id, wheels, power, color, brand, motorType, passengerSeats);
+        this.stopSignals = stopSignals;
     }
 
-    public void setStopSignalsNumber(int stopSignalsNumber) {
-        this.stopSignalsNumber = stopSignalsNumber;
+    public int getStopSignals() {
+        return stopSignals;
+    }
+
+    public void setStopSignals(int stopSignals) {
+        this.stopSignals = stopSignals;
     }
 
     @Override
     public int hashCode(){
-        return Objects.hash(super.hashCode(),stopSignalsNumber);
+        return Objects.hash(super.hashCode(),stopSignals);
     }
 
     public boolean equals(Object obj){
-        if (!(obj instanceof Car)) return false;
-        Car car = (Car) obj;
-        return super.equals(obj) && stopSignalsNumber == car.stopSignalsNumber;
+        if (!(obj instanceof Car car)) {
+            return false;
+        }
+        return super.equals(obj) && stopSignals == car.stopSignals;
     }
 
     @Override
-    public Object clone() throws CloneNotSupportedException{
-        return super.clone();
+    public Car clone() throws CloneNotSupportedException{
+        return (Car) super.clone();
     }
 
     @Override
     public String toString(){
-        return super.toString() + "," + stopSignalsNumber;
+        return super.toString() + "," + stopSignals;
     }
 }

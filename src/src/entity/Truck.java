@@ -5,8 +5,10 @@ import java.util.Objects;
 public class Truck extends Car {
     private int vehicleBody;
 
-    public Truck(int ID, int wheelsNumber, int power, String color, String  brand, String motorType, int passengerSeatsNumber, int stopSignalsNumber, int vehicleBody) {
-        super(ID, wheelsNumber, power, color, brand, motorType, passengerSeatsNumber, stopSignalsNumber);
+    public Truck(){}
+
+    public Truck(int id, int wheels, int power, String color, String  brand, String motorType, int passengerSeats, int stopSignals, int vehicleBody) {
+        super(id, wheels, power, color, brand, motorType, passengerSeats, stopSignals);
             this.vehicleBody = vehicleBody;
     }
 
@@ -29,14 +31,15 @@ public class Truck extends Car {
 
     @Override
     public boolean equals(Object obj){
-        if(!(obj instanceof Truck)) return false;
-        Truck truck = (Truck) obj;
+        if(!(obj instanceof Truck truck)) {
+            return false;
+        }
         return super.equals(obj) && vehicleBody == truck.vehicleBody;
     }
 
     @Override
-    public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+    public Truck clone() throws CloneNotSupportedException {
+        return (Truck) super.clone();
     }
 
     @Override

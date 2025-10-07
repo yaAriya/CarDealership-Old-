@@ -1,55 +1,44 @@
 package src.main;
 
+import src.entity.Plane;
 import src.entity.Transport;
 
-import src.filter.CarFilter;
+import src.comporator.MaxWheelsComparator;
 
-import src.comporator.MinCarPassengerSeatsComparator;
-
-import src.entity.Plane;
-
-import src.searchEngine.SearchEngine;
-
-import src.printer.Printer;
+import src.initializer.Initializer;
+import src.printer.PrinterImpl;
 
 import src.entity.Car;
+import src.service.*;
 
-import src.initializer.TransportInitializer;
-
-import java.util.Comparator;
 
 import java.util.List;
-
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) throws CloneNotSupportedException {
-        TransportInitializer transportInitializer = new TransportInitializer();
+    public static Initializer initializer = Initializer.getInstance();
+    public static PrinterImpl printer = PrinterImpl.getInstance();
+    public static TransportServiceImpl transportService = TransportServiceImpl.getInstance();
+    public static CarServiceImpl carService = CarServiceImpl.getInstance();
+    public static PlaneServiceImpl planeService = PlaneServiceImpl.getInstance();
 
-        List<Car> firstCarShowroom = transportInitializer.initializerCar();
-        List<Plane> firstPlaneShowroom = transportInitializer.initializerPlane();
 
-        Printer.printFirstCarShowroom(firstCarShowroom);
-        Printer.printFirstPlaneShowroom(firstPlaneShowroom);
+    public static void main(String[] args) {
+        List<Car> firstCarShowroom = initializer.initializeCar();
+        List<Plane> firstPlaneShowroom = initializer.initializePlane();
+        List<Transport> transportShowroom = initializer.initializeTransport();
 
-        Comparator<Car> minCarPowerComparator = new MinCarPowerComparator();
-        firstCarShowroom.sort(minCarPowerComparator);
-        Printer.printSortingCarsByPower(firstCarShowroom);
+        PrinterImpl.getInstance().printCars(carService.getCars());
+        PrinterImpl.getInstance().printPlanes(planeService.getPlanes());
+        PrinterImpl.getInstance().printTransports(transportService.getTransports());
 
-        Comparator<Car> minCarPassegerSeatsNumberComparator = new MinCarPassengerSeatsComparator();
-        firstCarShowroom.sort(minCarPassegerSeatsNumberComparator);
-        Printer.printSortingCarsByPassengerSeats(firstCarShowroom);
+        MaxWheelsComparator maxWheelsComparator = new MaxWheelsComparator();
+        firstCarShowroom.sort(maxWheelsComparator);
+        printer.printCars(firstCarShowroom);
+    }
+}
 
-        List<Car> carsFilteredByPassengerSeatsNumber = CarFilter.filterCarByPassengerSeatsNumber(firstCarShowroom);
-        Printer.printCarFilterByPassengerSeatsNumber(carsFilteredByPassengerSeatsNumber);
-
-        List<Car> carsFilteredByPower = CarFilter.filterCarByPower(firstCarShowroom);
-        Printer.printCarFilterByPower(carsFilteredByPower);
-
-        List<Transport> firstTransportShowroom = transportInitializer.initializerTransport();
-        Printer.printFirstTransportShowroom(firstTransportShowroom);
-
-        Scanner scanner = new Scanner(System.in);
+      /*  Scanner scanner = new Scanner(System.in);
       // int[] IDOfObjectsByUser = new int[2];// Подумать как вписать кол-во вызовов nextInt
         System.out.println("Введите ID первого объекта, который Вы бы хотели сравнить");
         int IDOfFirstObjectByUser = scanner.nextInt();
@@ -58,20 +47,51 @@ public class Main {
         int IDOfSecondObjectByUser = scanner.nextInt();
        // IDOfObjectsByUser[1] = IDOfSecondObjectByUser;
         scanner.close();
+        */
+            // private static final String messageForTransport = "Среди транспортов такого объекта нет";
+            // private static final String messageForCar = "Среди машин такого объекта нет";
+            // private static final String messageForPlane = "Среди самолетов нет вашего объекта";
 
 
-        if (SearchEngine.checkingPresenceOfObjectByIDFromTransport(firstTransportShowroom, IDOfFirstObjectByUser) != null) {
-            Printer.printFirstObjectByIDFromTransport(SearchEngine.checkingPresenceOfObjectByIDFromTransport(firstTransportShowroom, IDOfFirstObjectByUser));// вызываем печатник и передаем туда объект найденный нами + сообщение из поисковика
-        } else {
-            if (SearchEngine.checkingPresenceOfObjectByIDFromCar(firstCarShowroom, IDOfFirstObjectByUser) != null) {
-                Printer.printFirstObjectByIDFromCar(SearchEngine.checkingPresenceOfObjectByIDFromCar(firstCarShowroom, IDOfFirstObjectByUser));
+   /*  public static void checkingPresenceOfFirstObjectByID(List<Transport> firstTransportShowroom, List<Car> firstCarShowroom, List<Plane> firstPlaneShowroom,int[] IDOfObjectsByUser, int IDOfFirstObjectByUser, int IDOfSecondObjectByUser){
+        for(int i = 0; i<IDOfObjectsByUser.length; i++) {
+            if (checkingPresenceOfObjectByIDFromTransport(firstTransportShowroom, IDOfObjectsByUser[i], messageForTransport) == 1) {
             } else {
-                if (SearchEngine.checkingPresenceOfObjectByIDFromPlane(firstPlaneShowroom, IDOfFirstObjectByUser) != null) {
-                    Printer.printFirstObjectByIDFromPlane(SearchEngine.checkingPresenceOfObjectByIDFromPlane(firstPlaneShowroom, IDOfFirstObjectByUser));
+                if (checkingPresenceOfObjectByIDFromCar(firstCarShowroom, IDOfObjectsByUser[i], messageForCar) == 1) {
                 } else {
-                    System.out.println("Увы объект по вашему ID не найден");
-                }
+                    if (checkingPresenceOfObjectByIDFromPlane(firstPlaneShowroom, IDOfObjectsByUser[i], messageForPlane) == 1) {
+                    }
+
+            public static Transport checkingPresenceOfObjectByIDFromTransport(List<Transport> transports, int IDOfObjectByUser) {
+            Transport firstResultForTransport = findObjectByIDFromTransport(transports, IDOfObjectByUser);
+            if (firstResultForTransport != null) {
+                // System.out.println(firstResultForTransport);
+                return firstResultForTransport;
+            } else {
+                return null;
             }
         }
+            public static Car checkingPresenceOfObjectByIDFromCar(List<Car> cars, int IDOfObjectByUser) {
+            Car firstResultForCar = findObjectByIDFromCars(cars, IDOfObjectByUser);
+            if (firstResultForCar != null) {
+                // System.out.println(firstResultForCar);
+                return firstResultForCar;
+            } else {
+                return null;
+            }
+        }
+
+            public static Plane checkingPresenceOfObjectByIDFromPlane(List<Plane> planes, int IDOfObjectByUser){
+            Plane firstResultForPlanes = findObjectByIDFromPlanes(planes, IDOfObjectByUser);
+            if (firstResultForPlanes != null) {
+                // System.out.println(firstResultForPlanes);
+                return firstResultForPlanes;
+            } else {
+                return null;
+            }
+        }
+        }
+
+
     }
-}
+}*/

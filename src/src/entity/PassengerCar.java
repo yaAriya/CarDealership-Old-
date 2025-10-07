@@ -2,41 +2,42 @@ package src.entity;
 
 import java.util.Objects;
 
-public class PassengerCar extends Car implements Cloneable{
-        private int backRowsNumber;
+public class PassengerCar extends Car {
+    private int backRows;
 
-    public PassengerCar (int ID, int wheelsNumber,int power, String color, String  brand, String motorType, int passengerSeatsNumber, int stopSignalsNumber, int backRowsNumber){
-        super(ID, wheelsNumber, power, color, brand, motorType, passengerSeatsNumber, stopSignalsNumber);
-            this.backRowsNumber = backRowsNumber;
+    public PassengerCar(){}
+
+    public PassengerCar (int id, int wheels,int power, String color, String  brand, String motorType, int passengerSeats, int stopSignals, int backRows){
+        super(id, wheels, power, color, brand, motorType, passengerSeats, stopSignals);
+            this.backRows = backRows;
     }
 
-    public int getBackRowsNumber() {
-        return backRowsNumber;
+    public int getBackRows() {
+        return backRows;
     }
 
-    public void setBackRowsNumber(int backRowsNumber) {
-        this.backRowsNumber = backRowsNumber;
+    public void setBackRows(int backRows) {
+        this.backRows = backRows;
     }
 
     @Override
     public int hashCode(){
-        return Objects.hash(super.hashCode(),backRowsNumber);
+        return Objects.hash(super.hashCode(),backRows);
     }
 
     @Override
     public boolean equals(Object obj){
-        if(!(obj instanceof PassengerCar)) return false;
-        PassengerCar passengerCar = (PassengerCar) obj;
-        return super.equals(obj) && backRowsNumber == passengerCar.backRowsNumber;
+        if(!(obj instanceof PassengerCar passengerCar)) return false;
+        return super.equals(obj) && backRows == passengerCar.backRows;
     }
 
     @Override
-    public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+    public PassengerCar clone() throws CloneNotSupportedException {
+        return (PassengerCar) super.clone();
     }
 
     @Override
     public String toString(){
-        return super.toString() + ", " + backRowsNumber;
+        return super.toString() + ", " + backRows;
     }
 }

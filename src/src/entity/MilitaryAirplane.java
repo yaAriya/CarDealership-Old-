@@ -3,34 +3,36 @@ package src.entity;
 import java.util.Objects;
 
 public class MilitaryAirplane extends Plane {
-    private int gunsNumber;
-    private int missilesNumber;
+    private int guns;
+    private int missiles;
 
-    public MilitaryAirplane (int ID, int wheelsNumber,int power, String color, String  brand, String motorType, int passengerSeatsNumber, int wingsNumber, int portholeNumber, int flapsNumber, int gunsNumber, int missilesNumber){
-        super (ID, wheelsNumber, power, color, brand, motorType, passengerSeatsNumber, wingsNumber, portholeNumber, flapsNumber);
-        this.gunsNumber = gunsNumber;
-        this.missilesNumber = missilesNumber;
+    public MilitaryAirplane(){}
+
+    public MilitaryAirplane (int Id, int wheels,int power, String color, String  brand, String motorType, int passengerSeats, int wings, int porthole, int flaps, int guns, int missiles){
+        super (Id, wheels, power, color, brand, motorType, passengerSeats, wings, porthole, flaps);
+        this.guns = guns;
+        this.missiles = missiles;
     }
 
-    public int getGunsNumber() {
-        return gunsNumber;
+    public int getGuns() {
+        return guns;
     }
 
-    public void setGunsNumber(int gunsNumber) {
-        if (gunsNumber>=0){
-            this.gunsNumber = gunsNumber;
+    public void setGuns(int guns) {
+        if (guns>=0){
+            this.guns = guns;
         } else{
             System.out.println("Не может быть отрицательное количество пушек!");
         }
     }
 
-    public int getMissilesNumber() {
-        return missilesNumber;
+    public int getMissiles() {
+        return missiles;
     }
 
-    public void setMissilesNumber(int missilesNumber) {
-        if (missilesNumber>=0){
-            this.missilesNumber = missilesNumber;
+    public void setMissiles(int missiles) {
+        if (missiles>=0){
+            this.missiles = missiles;
         } else{
             System.out.println("Не может быть отрицательное количество ракет!");
         }
@@ -38,24 +40,23 @@ public class MilitaryAirplane extends Plane {
 
     @Override
     public int hashCode(){
-        return Objects.hash(super.hashCode(),missilesNumber,gunsNumber);
+        return Objects.hash(super.hashCode(),missiles,guns);
     }
 
     @Override
     public boolean equals(Object obj){
-        if(!(obj instanceof MilitaryAirplane)) return false;
-        MilitaryAirplane militaryAirplane = (MilitaryAirplane) obj;
-        return super.equals(obj) && missilesNumber == militaryAirplane .missilesNumber && gunsNumber == militaryAirplane.gunsNumber;
+        if(!(obj instanceof MilitaryAirplane militaryAirplane)) return false;
+        return super.equals(obj) && missiles == militaryAirplane .missiles && guns == militaryAirplane.guns;
 
     }
 
     @Override
-    public Object clone() throws CloneNotSupportedException{
-        return super.clone();
+    public MilitaryAirplane clone() throws CloneNotSupportedException{
+        return (MilitaryAirplane) super.clone();
     }
 
     @Override
     public String toString(){
-        return super.toString() + ", " + gunsNumber + ", " + missilesNumber;
+        return super.toString() + ", " + guns + ", " + missiles;
     }
 }

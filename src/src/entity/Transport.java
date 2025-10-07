@@ -2,40 +2,43 @@ package src.entity;
 
 import java.util.Objects;
 
-public class Transport implements Cloneable{
-    private int ID;
-    private int wheelsNumber;
+public class Transport implements Cloneable, Comparable<Transport>{
+    private int id;
+    private int wheels;
     private int power;
     private String color;
     private String  brand;
     private String motorType;
-    private int passengerSeatsNumber;
+    private int passengerSeats;
 
-    public Transport (int ID, int wheelsNumber,int power, String color, String  brand, String motorType, int passengerSeatsNumber){
-        this.ID = ID;
-        this.wheelsNumber = wheelsNumber;
+    public Transport() {
+    }
+
+    public Transport (int id, int wheels,int power, String color, String  brand, String motorType, int passengerSeats){
+        this.id = id;
+        this.wheels = wheels;
         this.power = power;
         this.color = color;
         this.brand = brand;
         this.motorType = motorType;
-        this.passengerSeatsNumber = passengerSeatsNumber;
+        this.passengerSeats = passengerSeats;
     }
 
-    public int getID() {
-        return ID;
+    public int getId() {
+        return id;
     }
 
-    public void setID(int ID) {
-        this.ID = ID;
+    public void setId(int id) {
+        this.id = id;
     }
 
-    public int getWheelsNumber(){
-        return wheelsNumber;
+    public int getWheels(){
+        return wheels;
     }
 
-    public void setWheelsNumber(int wheelsNumber) {
-        if (wheelsNumber >= 0) {
-            this.wheelsNumber = wheelsNumber;
+    public void setWheels(int wheels) {
+        if (wheels >= 0) {
+            this.wheels = wheels;
         } else{
             System.out.println("Упс, произошла ошибка! Не может быть меньше 0 колес");
         }
@@ -77,13 +80,13 @@ public class Transport implements Cloneable{
         this.motorType = motorType;
     }
 
-    public int getPassengerSeatsNumber() {
-        return passengerSeatsNumber;
+    public int getPassengerSeats() {
+        return passengerSeats;
     }
 
-    public void setPassengerSeatsNumber (int passengerSeatsNumber) {
-        if(passengerSeatsNumber>= 0){
-            this.passengerSeatsNumber = passengerSeatsNumber;
+    public void setPassengerSeats (int passengerSeats) {
+        if(passengerSeats>= 0){
+            this.passengerSeats = passengerSeats;
         } else{
             System.out.println("Увы, не может быть отрицательное количество поссажирских мест");
         }
@@ -91,26 +94,33 @@ public class Transport implements Cloneable{
 
     @Override
     public int hashCode(){
-        return Objects.hash(ID,wheelsNumber,power, color, brand, motorType, passengerSeatsNumber);
+        return Objects.hash(id,wheels,power, color, brand, motorType, passengerSeats);
     }
 
     public boolean equals(Object obj){
-        if (this == obj) return true;
-        if(obj == null || !(obj instanceof Transport)) return false;
-        // if (obj == null ||obj.getClass() != this.getClass()) return false;
-            Transport transport = (Transport) obj;
-        return ID == transport.ID &&  wheelsNumber == transport.wheelsNumber && power == transport.power && Objects.equals(color, transport.color) && Objects.equals(brand, transport.brand) && Objects.equals(motorType,transport.motorType) && passengerSeatsNumber == transport.passengerSeatsNumber;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || !(obj instanceof Transport transport)) {
+            return false;
+        }
+        return id == transport.id &&  wheels == transport.wheels && power == transport.power && Objects.equals(color, transport.color) && Objects.equals(brand, transport.brand) && Objects.equals(motorType,transport.motorType) && passengerSeats == transport.passengerSeats;
     }
 
     @Override
-    public Object clone() throws CloneNotSupportedException{
-        return super.clone();
+    public Transport clone() throws CloneNotSupportedException{
+        return (Transport) super.clone();
     }
 
 
 
     @Override
     public String toString(){
-        return ID + "," + wheelsNumber + "," + power + "," + color + "," + brand + "," + motorType + "," + passengerSeatsNumber;
+        return id + "," + wheels + "," + power + "," + color + "," + brand + "," + motorType + "," + passengerSeats;
+    }
+
+    @Override
+    public int compareTo(Transport obj) {
+        return this.getPower() - obj.getPower();
     }
 }

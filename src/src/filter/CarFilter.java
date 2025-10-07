@@ -7,21 +7,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CarFilter {
-    public static List<Car> filterCarByPassengerSeatsNumber(List<Car> carsFilteredByPassengerSeatsNumber) {
+    public static List<Car> filterCarByPassengerSeatsNumber(List<Car> cars) {
 
-        List<Car> filteredByPassengerSeatsNumberFirstCarShowroom= new ArrayList<>();
-        for (int i = 0; i < carsFilteredByPassengerSeatsNumber.size(); i++) {
-            Car car = carsFilteredByPassengerSeatsNumber.get(i);
-           if (car.getPassengerSeatsNumber()>3){
-               filteredByPassengerSeatsNumberFirstCarShowroom.add(car);
+        List<Car> filteredByPassengerSeatsNumberCars = new ArrayList<>();
+        for (Car car: cars) {
+           if (car.getPassengerSeats()>3){
+               filteredByPassengerSeatsNumberCars.add(car);
            }
         }
-        return filteredByPassengerSeatsNumberFirstCarShowroom;
+        return filteredByPassengerSeatsNumberCars;
     }
-    public static List<Car> filterCarByPower(List<Car> carsFilteredByPower){
+    public static List<Car> filterCarByPower(List<Car> cars){
         List<Car> filteredByPowerCar = new ArrayList<>();
-        for (int i = 0; i < carsFilteredByPower.size(); i ++){
-            Car car = carsFilteredByPower.get(i);
+        for (Car car: cars){
             if (car.getPower() < 380) {
                 filteredByPowerCar.add(car);
             }
