@@ -6,48 +6,49 @@ import src.entity.Transport;
 
 import java.util.List;
 
-public class PrinterImpl {
+public class PrinterImpl implements Printer {
     private static PrinterImpl INSTANCE;
-    private final String message = "Порядковый номер: %d";
 
-    private PrinterImpl(){
+    private PrinterImpl() {
     }
 
-    public static PrinterImpl getInstance(){
-      if(INSTANCE == null){
-          INSTANCE = new PrinterImpl();
-      }
-      return INSTANCE;
-    }
-
-    public void printTransports(List<Transport> transports){
-        for (int i = 0; i < transports.size(); i++){
-            System.out.println(String.format("Порядковый номер: %d", i+1));
-            System.out.println(transports.get(i).toString());
+    public static PrinterImpl getInstance() {
+        if (INSTANCE == null) {
+            INSTANCE = new PrinterImpl();
         }
+        return INSTANCE;
     }
 
-    public void printCars(List<Car> cars){
-        for (int i = 0; i < cars.size(); i++ ){
-            System.out.println(String.format(message, i+1, cars.get(i)));
-        }
+    @Override
+    public void printTransports(List<Transport> transports) {
+        System.out.println("Данные о транспортах: ");
+        transports.forEach(System.out::println);
     }
 
-    public void printPlanes(List<Plane> planes){
-        for(int i = 0; i < planes.size(); i++){
-            System.out.println(String.format(message, i + 1, planes.get(i)));
-        }
+    @Override
+    public void printCars(List<Car> cars) {
+        System.out.println("Данные о машинах: ");
+        cars.forEach(System.out::println);
     }
 
-    /*public void printTransportObject(Transport transport){
-        System.out.println(messageForFirstObjectByIDFromTransport + ": " + transport);
+    @Override
+    public void printPlanes(List<Plane> planes) {
+        System.out.println("Данные о самолетах: ");
+        planes.forEach(System.out::println);
     }
 
+    @Override
+    public void printTransportObject(Transport transport){
+        System.out.println("Данные о транспорте: " + transport);
+    }
+
+    @Override
     public void printCarObject(Car car){
-        System.out.println(messageForFirstObjectByIDFromCar + ": " + car);
+        System.out.println("Данные о машине: " + car);
     }
 
+    @Override
     public void printPlaneObject(Plane plane){
-        System.out.println(messageForFirstObjectByIDFromPlane + ": " + plane);
-    }*/
+        System.out.println("Данные о самолете: " + plane);
+    }
 }
